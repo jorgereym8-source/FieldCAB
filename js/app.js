@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const PALETTE = ['#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231', '#911eb4', '#42d4f4', '#f032e6', '#bfef45', '#fabed4', '#469990', '#dcbeff', '#9a6324', '#fffac8', '#800000', '#aaffc3', '#808000', '#ffd8b1', '#000075', '#a9a9a9'];
@@ -839,4 +839,18 @@ document.querySelectorAll('#toolbar button').forEach(b => b.onclick = () => {
   startGPS();
   if (project.layers.length && project.lastBackup && Date.now() - project.lastBackup > 7 * 864e5) toast('Hace más de una semana que no guardas una copia del proyecto (Exportar).', 5000);
 })();
+// iPhone como app de inicio: Safari a veces da una altura menor que la pantalla y deja una franja negra abajo
+function fixHeight() {
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  let h = window.innerHeight;
+  if (standalone && screen.height && screen.width) {
+    const full = matchMedia('(orientation: landscape)').matches ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+    if (full > h && full - h < 120) h = full;
+  }
+  document.documentElement.style.setProperty('--app-h', h + 'px');
+  map.invalidateSize();
+}
+fixHeight();
+window.addEventListener('resize', () => setTimeout(fixHeight, 100));
+window.addEventListener('orientationchange', () => setTimeout(fixHeight, 300));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });

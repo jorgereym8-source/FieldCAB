@@ -4,7 +4,7 @@
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--ink);background:#000}
+html,body{margin:0;height:100%;height:var(--app-h,100vh);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--ink);background:#000}
 #map{position:absolute;inset:0;bottom:calc(58px + var(--safe-b));background:#33403a}
 button{font:inherit;cursor:pointer}
 .leaflet-container{font:inherit}
@@ -42,8 +42,8 @@ body.drawing #btnUndo{display:none}
 #drawBtns .btn{padding:10px 8px;flex:1 1 auto;white-space:nowrap}
 
 /* sheet */
-#sheet{position:absolute;left:0;right:0;bottom:calc(58px + var(--safe-b));max-height:62%;background:var(--card);z-index:1100;border-radius:16px 16px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.35);display:flex;flex-direction:column}
-#sheet.tall{max-height:88%}
+#sheet{position:absolute;left:0;right:0;bottom:calc(58px + var(--safe-b));max-height:min(62%, calc(100% - 58px - var(--safe-b) - var(--safe-t) - 84px));background:var(--card);z-index:1100;border-radius:16px 16px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.35);display:flex;flex-direction:column}
+#sheet.tall{max-height:calc(100% - 58px - var(--safe-b) - var(--safe-t) - 84px)}
 #sheet header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e4e4e4}
 #sheet h2{flex:1;margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sheetBody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px calc(16px);flex:1}
