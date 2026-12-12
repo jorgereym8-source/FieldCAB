@@ -1,5 +1,5 @@
 // FieldCAB service worker: app disponible sin conexión + teselas del mapa en caché
-const VERSION = 'fieldcab-v1.0.1';
+const VERSION = 'fieldcab-v1.0.2';
 const TILE_CACHE = 'fieldcab-tiles';
 const SHELL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
