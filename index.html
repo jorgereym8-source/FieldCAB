@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FieldCAB">
+<meta name="theme-color" content="#1f3a2e">
+<title>FieldCAB</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+<div id="crosshair" hidden></div>
+
+<div id="topbar">
+  <div id="coordBox">
+    <div id="coordMain">Buscando GPS…</div>
+    <div id="coordSub"></div>
+  </div>
+</div>
+
+<div id="fabs">
+  <button id="btnUndo" class="fab" title="Deshacer" hidden>↶</button>
+  <button id="btnGps" class="fab" title="Centrar en mi posición">◎</button>
+</div>
+
+<div id="drawbar" hidden>
+  <div id="drawInfo"></div>
+  <div class="row" id="drawBtns"></div>
+</div>
+
+<nav id="toolbar">
+  <button data-act="layers"><span class="ic">▤</span><span>Capas</span></button>
+  <button data-act="new"><span class="ic">＋</span><span>Nuevo</span></button>
+  <button data-act="offline"><span class="ic">⬇</span><span>Mapas</span></button>
+  <button data-act="export"><span class="ic">⇪</span><span>Exportar</span></button>
+  <button data-act="menu"><span class="ic">☰</span><span>Más</span></button>
+</nav>
+
+<section id="sheet" hidden>
+  <header><button id="sheetBack" class="link" hidden>‹ Atrás</button><h2 id="sheetTitle"></h2><button id="sheetClose" class="link">Cerrar</button></header>
+  <div id="sheetBody"></div>
+</section>
+
+<div id="toast" hidden></div>
+<input type="file" id="fileInput" multiple hidden>
+<input type="file" id="backupInput" hidden>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/proj4.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/shp.min.js"></script>
+<script src="js/store.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/formats.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
